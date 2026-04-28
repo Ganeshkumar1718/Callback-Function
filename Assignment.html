@@ -1,0 +1,165 @@
+<script>
+    // 1️ Simple Callback Execution
+function process(callback) {
+    callback();
+}
+process(function () {
+    console.log("Callback Executed");
+});
+
+
+// 2️ Add Using Callback
+function calculate(a, b, callback) {
+    console.log(callback(a, b));
+}
+calculate(5, 10, function (x, y) {
+    return x + y;
+});
+
+
+// 3️ Multiply Using Callback
+function multiply(a, b, callback) {
+    callback(a, b);
+}
+multiply(4, 5, function (x, y) {
+    console.log(x * y);
+});
+
+
+// 4️ Even Check Callback
+function checkNumber(num, callback) {
+    callback(num);
+}
+checkNumber(8, function (n) {
+    if (n % 2 === 0) {
+        console.log("Even");
+    } else {
+        console.log("Odd");
+    }
+});
+
+
+// 5️ Greeting Callback
+function greet(name, callback) {
+    callback(name);
+}
+greet("Ganesh", function (user) {
+    console.log("Welcome " + user);
+});
+
+
+// 6️ Array Callback (forEach)
+let arr1 = [10, 20, 30];
+arr1.forEach(function (value) {
+    console.log(value);
+});
+
+
+// 7️ Filter Callback
+let arr2 = [1, 2, 3, 4, 5];
+let evenNums = arr2.filter(function (num) {
+    return num % 2 === 0;
+});
+console.log(evenNums);
+
+
+
+// 8️ Simple Counter
+function counter() {
+    let count = 0;
+    return function () {
+        count++;
+        console.log(count);
+    };
+}
+let c1 = counter();
+c1();
+c1();
+c1();
+
+
+// 9️ Private Variable
+function privateValue() {
+    let secret = 100;
+    return function () {
+        console.log(secret);
+    };
+}
+let show = privateValue();
+show();
+
+
+// 10 Add Closure
+function add(a) {
+    return function (b) {
+        return a + b;
+    };
+}
+console.log(add(5)(10));
+
+
+// 11 Multiply Closure
+function multiplyClosure(a) {
+    return function (b) {
+        return a * b;
+    };
+}
+console.log(multiplyClosure(5)(4));
+
+
+// 12 Message Closure
+function messageStore(msg) {
+    return function () {
+        console.log(msg);
+    };
+}
+let msg1 = messageStore("Hello World");
+msg1();
+
+
+// 13 User Login Closure
+function login(userName) {
+    return function () {
+        console.log("User " + userName + " logged in");
+    };
+}
+let user1 = login("Ganesh");
+user1();
+
+
+// 14 Counter with Reset
+function counterReset() {
+    let count = 0;
+
+    return {
+        increase: function () {
+            count++;
+            console.log(count);
+        },
+        reset: function () {
+            count = 0;
+            console.log("Reset Done");
+        }
+    };
+}
+let c2 = counterReset();
+c2.increase();
+c2.increase();
+c2.reset();
+c2.increase();
+
+
+// 15 Data Storage Closure
+function storage() {
+    let data = [];
+
+    return function (value) {
+        data.push(value);
+        console.log(data);
+    };
+}
+let store = storage();
+store(10);
+store(20);
+store(30);
+</script>
